@@ -42,6 +42,7 @@ public class CafeSource {
             save(cafes);
             return cafes;
         } catch (RestClientException e) {
+            log.warn("Overpass failed: {}", e.getMessage());
             double dLat = radius / 111_000.0;
             double dLon = dLat / Math.max(0.01, Math.cos(Math.toRadians(lat)));
             List<Cafe> cached = List.of();
